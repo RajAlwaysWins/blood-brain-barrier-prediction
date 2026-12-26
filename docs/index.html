@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A reproducible molecular machine learning benchmark comparing random and scaffold splits on BBBP.">
-<meta property="og:title" content="BBBP · Generalization to unseen molecular scaffolds">
-<meta property="og:description" content="One test fold told a different story from five. Explore how molecular scaffold holdouts change classifier performance.">
+<meta name="description" content="A machine learning study of which molecules cross the blood–brain barrier and how well predictions hold up on unfamiliar molecular structures.">
+<meta property="og:title" content="Predicting Which Molecules Can Cross the Blood–Brain Barrier">
+<meta property="og:description" content="See how two machine learning models perform when asked to predict blood–brain barrier penetration for molecules with unfamiliar core structures.">
 <meta property="og:image" content="https://rajalwayswins.github.io/bbbp-scaffold-benchmark/comparison.png">
 <link rel="canonical" href="https://rajalwayswins.github.io/bbbp-scaffold-benchmark/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>BBBP · Molecular generalization</title>
+<title>Predicting Which Molecules Can Cross the Blood–Brain Barrier</title>
 <style>
 :root{color-scheme:light;--paper:#f8f7f0;--ink:#162b28;--muted:#465e58;--line:#cad4c8;--green:#176653;--orange:#a4522b;--mint:#e4ede2}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
@@ -19,7 +19,7 @@ a{color:var(--green);text-underline-offset:.22em}header a{font-size:.86rem}a:foc
 .kicker{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:var(--green)}
 .hero{display:grid;grid-template-columns:1.6fr 1fr;gap:2.5rem;align-items:center;padding:clamp(2.5rem,7vw,5.5rem) 0}
 h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.045em;margin:0}
-h1{font-size:clamp(2.55rem,6.8vw,5.4rem);max-width:12ch}h2{font-size:clamp(1.8rem,4.2vw,3rem)}
+h1{font-size:clamp(2.4rem,5.7vw,4.6rem);max-width:17ch}h2{font-size:clamp(1.8rem,4.2vw,3rem)}
 .hero p:last-child{max-width:49ch;color:var(--muted);margin-bottom:0}
 .hero aside{padding:1.5rem;border-top:1px solid var(--green);background:var(--mint)}
 .hero aside strong{display:block;font:2.3rem Georgia,serif;margin:.2rem 0}
@@ -50,12 +50,12 @@ h3{margin:0;font-size:1rem}.cards p{margin:.45rem 0 0;font-size:.9rem;color:var(
 <main>
 <header><span class="kicker">Molecular ML portfolio</span><a href="https://github.com/RajAlwaysWins/bbbp-scaffold-benchmark">View on GitHub ↗</a></header>
 <div class="hero">
-<div><p class="kicker">Blood–brain barrier penetration</p><h1>How well do models score on unseen scaffolds?</h1><p>A reproducible benchmark that compares two fingerprint-based classifiers on random and scaffold-held-out splits of the same molecular dataset.</p></div>
+<div><p class="kicker">Molecular property prediction</p><h1>Predicting Which Molecules Can Cross the Blood–Brain Barrier</h1><p>The blood–brain barrier controls which substances pass from the bloodstream into the brain. This study tests whether two models can predict which compounds cross it, even when the compounds have core structures the models have never seen.</p></div>
 <aside aria-label="Benchmark facts"><strong>1,965</strong><p>unique labeled structures after cleaning</p><hr><strong>5 folds</strong><p>per protocol, with zero core-structure overlap in the scaffold protocol</p></aside>
 </div>
 <section>
-<h2>One fold told a different story</h2>
-<p>Both models scored higher on the first scaffold holdout than on the first random holdout. Averaging across all five folds reversed the comparison for both models.</p>
+<h2>How the test design affected the results</h2>
+<p>A random split can put molecules with the same core structure in both training and testing. A scaffold split keeps each core structure in a single group. Across five test folds, both models scored lower on average when tested on scaffold groups they had never seen.</p>
 <img class="comparison" src="comparison.png" width="1620" height="558" alt="Both models score higher under scaffold holdout in the first fold and lower on average across five folds.">
 </section>
 <section>

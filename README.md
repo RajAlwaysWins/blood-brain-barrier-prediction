@@ -1,8 +1,15 @@
-# BBBP benchmark: random and scaffold splits
+# Predicting Which Molecules Can Cross the Blood–Brain Barrier
 
-This benchmark examines how test-set design affects blood–brain barrier penetration classification. It compares logistic regression and random forest classifiers using molecular fingerprints on 1,965 cleaned compounds, alongside a class-prior baseline.
+The blood–brain barrier controls which substances can pass from the bloodstream into the brain. This project asks whether a machine learning model can use a molecule’s structure to predict whether it crosses that barrier. It also asks how well those predictions hold up when the test molecules have core structures the model has never seen.
 
-Across five folds, both fingerprint classifiers had lower mean ROC-AUC under scaffold holdout than under random splitting. The results describe these evaluation protocols and do not by themselves establish performance on an independent dataset.
+The study uses 1,965 compounds from the Blood–Brain Barrier Penetration (BBBP) dataset. It compares two models, logistic regression and random forest, against a baseline that gives every compound the same score. Both models use molecular fingerprints, which encode features of each molecule’s structure.
+
+The models were evaluated in two ways:
+
+- **Random split:** Molecules are assigned to different sets at random, so compounds with the same core structure can appear in both training and testing.
+- **Scaffold split:** Molecules that share a core structure, called a scaffold, stay together. The test set therefore contains scaffold groups the models did not see during training.
+
+Across five test folds, both models were less effective at distinguishing compounds that cross the barrier from those that do not when entire scaffold groups were held out. This measures how well the models generalize within the BBBP dataset.
 
 [Interactive project page](https://rajalwayswins.github.io/bbbp-scaffold-benchmark/) · [Evaluation notes](reports/evaluation.md) · [Reproduce the results](#reproduce)
 
@@ -12,13 +19,15 @@ The lines show the minimum and maximum ROC-AUC across the five test folds.
 
 ## Results across all five folds
 
+ROC-AUC measures how well the models rank compounds that cross the barrier above those that do not. A score of 0.50 means the model does no better than chance at ranking them. Average precision (AP) summarizes the trade-off between finding compounds labeled as crossing the barrier and avoiding false positives.
+
 | Model | Random mean ROC-AUC (range) | Scaffold mean ROC-AUC (range) | Random mean AP | Scaffold mean AP |
 | --- | ---: | ---: | ---: | ---: |
 | Class prior | 0.500 (0.500–0.500) | 0.500 (0.500–0.500) | 0.763 | 0.763 |
 | Logistic regression | 0.905 (0.871–0.946) | 0.877 (0.842–0.899) | 0.964 | 0.952 |
 | Random forest | 0.911 (0.888–0.942) | 0.879 (0.810–0.943) | 0.962 | 0.947 |
 
-Each fold serves once as the test set, with the next fold used for validation and the other three for training. The scaffold protocol lowered mean ROC-AUC for both models, even though the first fold alone suggested the reverse. Random forest had the higher scaffold mean ROC-AUC, while logistic regression had the higher mean average precision. The ranges are descriptive and are not confidence intervals.
+Each fold is one of five groups in the dataset. In each run, three groups train the model, one is reserved for validation, and one is used for testing. Each group serves as the test set once. The scaffold protocol lowered mean ROC-AUC for both models, even though the first fold alone suggested the reverse. Random forest had the higher scaffold mean ROC-AUC, while logistic regression had the higher mean average precision. The ranges are descriptive and are not confidence intervals.
 
 ## First-fold results
 
