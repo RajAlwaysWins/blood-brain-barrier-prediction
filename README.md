@@ -1,10 +1,10 @@
 # Predicting Which Molecules Can Cross the Blood–Brain Barrier
 
-The blood–brain barrier controls which substances pass from the bloodstream into the brain. For a drug intended to act in the brain, crossing the barrier is one part of reaching its target. A molecule’s structure can give clues about properties that matter for crossing, such as how it interacts with water and lipids. That makes structure a reasonable starting point for prediction.
+For a drug to work in the brain, it often has to cross the blood–brain barrier first. I wanted to see whether a model could predict that crossing from a molecule’s structure alone, even for compounds with a core structure it hadn’t seen before.
 
-The research question is whether models can use those structural clues for compounds with a core structure they have never seen. A high score on randomly held-out molecules can partly reflect familiarity with related compounds. Comparing that score with one from a split that holds out entire core structures, called scaffolds, tests a different kind of generalization.
+I used the BBBP dataset, which has 1,965 compounds after cleaning. Each comes with a molecular structure and a label for whether it crosses the barrier. I trained two models on molecular fingerprints, which summarize structural features, and used the test labels to check whether each model ranked compounds that cross the barrier higher.
 
-The BBBP dataset pairs each compound’s structure with a reference label indicating whether it crosses the barrier. After cleaning, there are 1,965 labeled compounds. The models see fingerprints, which encode features of each structure, and learn from the labels in the training set. Held-out labels show whether the models can rank compounds that cross the barrier above those that do not. The comparison measures generalization within this dataset, with no independent validation or measurement of how much of a compound reaches the brain.
+Picking test molecules at random can put close relatives of those molecules in the training set. I compared that approach with a test that sets aside whole groups of compounds that share a core structure, called a scaffold. That gave me two ways to see how well the models handled new compounds within the same dataset.
 
 [Interactive project page](https://rajalwayswins.github.io/blood-brain-barrier-prediction/) · [Evaluation notes](reports/evaluation.md) · [Reproduce the results](#reproduce)
 
@@ -71,7 +71,7 @@ Dataset context and the scaffold-splitting protocol are described in [Wu et al.,
 
 ## Related studies
 
-All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. Here the input is a molecular structure and the output is one label per compound.
+I also looked at how well models handle new examples in three projects using ECGs, EEGs, and CT scans.
 
 - [EEG seizure detection](https://rajalwayswins.github.io/eeg-seizure-detection/)
 - [ECG heart rhythm classification](https://rajalwayswins.github.io/ecg-heart-rhythm-classification/)
