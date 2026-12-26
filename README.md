@@ -1,8 +1,8 @@
-# BBBP benchmark · From random splits to unseen scaffolds
+# BBBP benchmark: random and scaffold splits
 
-**One fold reversed the conclusion.** Both fingerprint models scored higher on the first scaffold holdout than on its random-split counterpart. Across all five folds, both scored lower on average when entire molecular scaffolds were held out.
+This benchmark examines how test-set design affects blood–brain barrier penetration classification. It compares logistic regression and random forest classifiers using molecular fingerprints on 1,965 cleaned compounds, alongside a class-prior baseline.
 
-This benchmark asks how test-set design affects blood–brain barrier penetration classification. It compares logistic regression and random forest on 1,965 cleaned molecular structures, with a class-prior baseline and fixed model settings.
+Across five folds, both fingerprint classifiers had lower mean ROC-AUC under scaffold holdout than under random splitting. The results describe these evaluation protocols and do not by themselves establish performance on an independent dataset.
 
 [Interactive project page](https://rajalwayswins.github.io/bbbp-scaffold-benchmark/) · [Evaluation notes](reports/evaluation.md) · [Reproduce the results](#reproduce)
 
