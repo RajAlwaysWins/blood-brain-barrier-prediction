@@ -44,15 +44,21 @@ button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--i
 h3{margin:0;font-size:1rem}.cards p{margin:.45rem 0 0;font-size:.9rem;color:var(--muted)}
 .comparison{width:100%;height:auto;border:1px solid var(--line);display:block;margin-top:1rem}footer{border-top:1px solid var(--line);padding-top:1rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem}
 @media(max-width:620px){.hero,.cards{grid-template-columns:1fr}.hero{gap:1.35rem}.axis,.plot-row{grid-template-columns:7rem 1fr 2.5rem;gap:.4rem}}
+.study-context p{max-width:70ch;color:var(--muted)}
 </style>
 </head>
 <body>
 <main>
 <header><span class="kicker">Molecular ML portfolio</span><a href="https://github.com/RajAlwaysWins/blood-brain-barrier-prediction">View on GitHub ↗</a></header>
 <div class="hero">
-<div><p class="kicker">Molecular property prediction</p><h1>Predicting Which Molecules Can Cross the Blood–Brain Barrier</h1><p>The blood–brain barrier controls which substances pass from the bloodstream into the brain. This study tests whether two models can predict which compounds cross it, even when the compounds have core structures the models have never seen.</p></div>
+<div><p class="kicker">Molecular property prediction</p><h1>Predicting Which Molecules Can Cross the Blood–Brain Barrier</h1><p>A molecule’s structure can provide clues to whether it crosses the blood–brain barrier. This study tests how well those clues carry over to compounds with unfamiliar structures.</p></div>
 <aside aria-label="Benchmark facts"><strong>1,965</strong><p>unique labeled structures after cleaning</p><hr><strong>5 folds</strong><p>per protocol, with zero core-structure overlap in the scaffold protocol</p></aside>
 </div>
+<section class="study-context"><h2>From molecular structure to barrier penetration</h2>
+<p>The blood–brain barrier controls which substances pass from the bloodstream into the brain. For a drug intended to act in the brain, crossing the barrier is one part of reaching its target. A molecule’s structure can give clues about properties that matter for crossing, such as how it interacts with water and lipids. That makes structure a reasonable starting point for prediction.</p>
+<p>The research question is whether models can use those structural clues for compounds with a core structure they have never seen. A high score on randomly held-out molecules can partly reflect familiarity with related compounds. Comparing that score with one from a split that holds out entire core structures, called scaffolds, tests a different kind of generalization.</p>
+<p>The BBBP dataset pairs each compound’s structure with a reference label indicating whether it crosses the barrier. After cleaning, there are 1,965 labeled compounds. The models see fingerprints, which encode features of each structure, and learn from the labels in the training set. Held-out labels show whether the models can rank compounds that cross the barrier above those that do not. The comparison measures generalization within this dataset, with no independent validation or measurement of how much of a compound reaches the brain.</p>
+</section>
 <section>
 <h2>How the test design affected the results</h2>
 <p>A random split can put molecules with the same core structure in both training and testing. A scaffold split keeps each core structure in a single group. Across five test folds, both models scored lower on average when tested on scaffold groups they had never seen.</p>
@@ -75,6 +81,7 @@ h3{margin:0;font-size:1rem}.cards p{margin:.45rem 0 0;font-size:.9rem;color:var(
 </div>
 <p class="note">Fold ranges describe variation within this dataset. The folds reuse training compounds across runs, and the scaffold split checks exact scaffold overlap. Independent data would test a different kind of generalization.</p>
 </section>
+<section class="study-context"><h2>Related studies</h2><p>All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. Here the input is a molecular structure and the output is one label per compound.</p><ul><li><a href="https://rajalwayswins.github.io/eeg-seizure-detection/">EEG seizure detection</a></li><li><a href="https://rajalwayswins.github.io/ecg-heart-rhythm-classification/">ECG heart rhythm classification</a></li><li><a href="https://rajalwayswins.github.io/ct-organ-segmentation/">3D CT spleen segmentation</a></li></ul></section>
 <footer><a href="fold_metrics.csv" download>Download fold scores</a><a href="https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv">Source dataset ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5868307/">MoleculeNet paper ↗</a></footer>
 </main>
 <script src="results.js"></script>
