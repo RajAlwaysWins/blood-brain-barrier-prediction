@@ -11,3 +11,6 @@ data/*.csv
 .ipynb_checkpoints/
 .env
 .env.*
+*.log
+*.log.*
+logs/

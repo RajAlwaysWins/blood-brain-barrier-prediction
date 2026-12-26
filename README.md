@@ -11,7 +11,7 @@ The models were evaluated in two ways:
 
 Across five test folds, both models were less effective at distinguishing compounds that cross the barrier from those that do not when entire scaffold groups were held out. This measures how well the models generalize within the BBBP dataset.
 
-[Interactive project page](https://rajalwayswins.github.io/bbbp-scaffold-benchmark/) · [Evaluation notes](reports/evaluation.md) · [Reproduce the results](#reproduce)
+[Interactive project page](https://rajalwayswins.github.io/blood-brain-barrier-prediction/) · [Evaluation notes](reports/evaluation.md) · [Reproduce the results](#reproduce)
 
 ![ROC-AUC comparison across the first fold and all five folds](reports/split_comparison.png)
 
