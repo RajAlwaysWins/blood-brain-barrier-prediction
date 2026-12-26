@@ -1,0 +1,129 @@
+{
+  "seed": 42,
+  "audit": {
+    "raw_rows": 2050,
+    "invalid_smiles_rows": 11,
+    "same_label_duplicates_removed": 54,
+    "conflicting_compounds": 10,
+    "conflicting_rows_removed": 20,
+    "clean_rows": 1965,
+    "negative": 465,
+    "positive": 1500,
+    "invalid_label_rows": 0,
+    "unique_scaffolds": 1020,
+    "acyclic_compounds": 95,
+    "source_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662"
+  },
+  "results": {
+    "random": {
+      "partitions": {
+        "train": {
+          "count": 1179,
+          "positive": 900
+        },
+        "validation": {
+          "count": 393,
+          "positive": 300
+        },
+        "test": {
+          "count": 393,
+          "positive": 300
+        }
+      },
+      "test_compounds_with_training_scaffold": 209,
+      "metrics": [
+        {
+          "model": "Class prior",
+          "partition": "validation",
+          "roc_auc": 0.5,
+          "average_precision": 0.7633587786259542
+        },
+        {
+          "model": "Class prior",
+          "partition": "test",
+          "roc_auc": 0.5,
+          "average_precision": 0.7633587786259542
+        },
+        {
+          "model": "Logistic regression",
+          "partition": "validation",
+          "roc_auc": 0.8866666666666666,
+          "average_precision": 0.954652026382758
+        },
+        {
+          "model": "Logistic regression",
+          "partition": "test",
+          "roc_auc": 0.8905913978494624,
+          "average_precision": 0.9577145140842125
+        },
+        {
+          "model": "Random forest",
+          "partition": "validation",
+          "roc_auc": 0.9000716845878136,
+          "average_precision": 0.9551888042368725
+        },
+        {
+          "model": "Random forest",
+          "partition": "test",
+          "roc_auc": 0.8879749103942652,
+          "average_precision": 0.9548623719060163
+        }
+      ]
+    },
+    "scaffold": {
+      "partitions": {
+        "train": {
+          "count": 1179,
+          "positive": 900
+        },
+        "validation": {
+          "count": 392,
+          "positive": 299
+        },
+        "test": {
+          "count": 394,
+          "positive": 301
+        }
+      },
+      "test_compounds_with_training_scaffold": 0,
+      "metrics": [
+        {
+          "model": "Class prior",
+          "partition": "validation",
+          "roc_auc": 0.5,
+          "average_precision": 0.7627551020408163
+        },
+        {
+          "model": "Class prior",
+          "partition": "test",
+          "roc_auc": 0.5,
+          "average_precision": 0.7639593908629442
+        },
+        {
+          "model": "Logistic regression",
+          "partition": "validation",
+          "roc_auc": 0.8733052828424498,
+          "average_precision": 0.9526740296077874
+        },
+        {
+          "model": "Logistic regression",
+          "partition": "test",
+          "roc_auc": 0.899296252634587,
+          "average_precision": 0.9598703794548198
+        },
+        {
+          "model": "Random forest",
+          "partition": "validation",
+          "roc_auc": 0.856025461214802,
+          "average_precision": 0.9299487656068486
+        },
+        {
+          "model": "Random forest",
+          "partition": "test",
+          "roc_auc": 0.9025470653377631,
+          "average_precision": 0.9612736220882003
+        }
+      ]
+    }
+  }
+}

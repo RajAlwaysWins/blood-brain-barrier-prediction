@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reproducible molecular machine learning benchmark comparing random and scaffold splits on BBBP.">
+<meta property="og:title" content="BBBP · Generalization to unseen molecular scaffolds">
+<meta property="og:description" content="One test fold told a different story from five. Explore how molecular scaffold holdouts change classifier performance.">
+<meta property="og:image" content="https://rajalwayswins.github.io/bbbp-scaffold-benchmark/comparison.png">
+<link rel="canonical" href="https://rajalwayswins.github.io/bbbp-scaffold-benchmark/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>BBBP · Molecular generalization</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f0;--ink:#162b28;--muted:#465e58;--line:#cad4c8;--green:#176653;--orange:#a4522b;--mint:#e4ede2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:0 clamp(1.2rem,5vw,4rem) 3rem}
+header{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid var(--line);padding:1.2rem 0}
+a{color:var(--green);text-underline-offset:.22em}header a{font-size:.86rem}a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.kicker{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:var(--green)}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:2.5rem;align-items:center;padding:clamp(2.5rem,7vw,5.5rem) 0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.045em;margin:0}
+h1{font-size:clamp(2.55rem,6.8vw,5.4rem);max-width:12ch}h2{font-size:clamp(1.8rem,4.2vw,3rem)}
+.hero p:last-child{max-width:49ch;color:var(--muted);margin-bottom:0}
+.hero aside{padding:1.5rem;border-top:1px solid var(--green);background:var(--mint)}
+.hero aside strong{display:block;font:2.3rem Georgia,serif;margin:.2rem 0}
+.hero aside p{font-size:.9rem;margin:.15rem 0}.hero aside hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+section{border-top:1px solid var(--line);padding:2rem 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.controls{display:flex;gap:.35rem;flex-wrap:wrap}
+button{font:inherit;font-size:.83rem;padding:.35rem .7rem;border:1px solid var(--line);background:transparent;border-radius:20px;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.note{color:var(--muted);font-size:.88rem}.legend{display:flex;gap:1.25rem;margin-top:1rem;font-size:.82rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.35rem;border-radius:50%;background:var(--green)}
+.legend span:nth-child(2)::before{background:var(--orange)}
+.axis,.plot-row{display:grid;grid-template-columns:minmax(7rem,10rem) 1fr 3.5rem;gap:.7rem;align-items:center}
+.axis{margin-top:.9rem;font-size:.72rem;color:var(--muted)}.ticks{display:flex;justify-content:space-between}
+.group{margin:.45rem 0;padding:.45rem 0;border-top:1px solid var(--line)}
+.plot-row{min-height:1.6rem;font-size:.8rem}.plot-row strong{font-variant-numeric:tabular-nums;text-align:right}
+.track{position:relative;height:1.25rem;background:repeating-linear-gradient(to right,var(--line),var(--line) 1px,transparent 1px,transparent 25%);border-right:1px solid var(--line)}
+.range{position:absolute;top:calc(50% - 1px);height:2px;background:var(--series)}
+.dot{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--series);transform:translate(-50%,-50%)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.cards article{border-top:2px solid var(--green);background:var(--mint);padding:1rem}
+h3{margin:0;font-size:1rem}.cards p{margin:.45rem 0 0;font-size:.9rem;color:var(--muted)}
+.comparison{width:100%;height:auto;border:1px solid var(--line);display:block;margin-top:1rem}footer{border-top:1px solid var(--line);padding-top:1rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+@media(max-width:620px){.hero,.cards{grid-template-columns:1fr}.hero{gap:1.35rem}.axis,.plot-row{grid-template-columns:7rem 1fr 2.5rem;gap:.4rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker">Molecular ML portfolio</span><a href="https://github.com/RajAlwaysWins/bbbp-scaffold-benchmark">View on GitHub ↗</a></header>
+<div class="hero">
+<div><p class="kicker">Blood–brain barrier penetration</p><h1>How well do models score on unseen scaffolds?</h1><p>A reproducible benchmark that compares two fingerprint-based classifiers on random and scaffold-held-out splits of the same molecular dataset.</p></div>
+<aside aria-label="Benchmark facts"><strong>1,965</strong><p>unique labeled structures after cleaning</p><hr><strong>5 folds</strong><p>per protocol, with zero core-structure overlap in the scaffold protocol</p></aside>
+</div>
+<section>
+<h2>One fold told a different story</h2>
+<p>Both models scored higher on the first scaffold holdout than on the first random holdout. Averaging across all five folds reversed the comparison for both models.</p>
+<img class="comparison" src="comparison.png" width="1620" height="558" alt="Both models score higher under scaffold holdout in the first fold and lower on average across five folds.">
+</section>
+<section>
+<div class="head"><h2>Performance across folds</h2><div class="controls" aria-label="Chart metric"><button type="button" data-metric="roc_auc" aria-pressed="true">ROC-AUC</button><button type="button" data-metric="average_precision" aria-pressed="false">Average precision</button></div></div>
+<p class="note">Dots mark five-fold means. Lines show the lowest and highest fold scores.</p>
+<div class="legend"><span>Random split</span><span>Scaffold split</span></div>
+<div id="chart" aria-live="polite"></div>
+<noscript><p>Enable JavaScript to switch chart metrics.</p></noscript>
+<p id="finding"></p>
+</section>
+<section>
+<h2>What the comparison tests</h2>
+<div class="cards">
+<article><h3>Audit the labels</h3><p>Exclude unparseable structures and conflicting duplicate labels before assigning folds.</p></article>
+<article><h3>Hold out whole scaffolds</h3><p>Keep molecules with the same Bemis–Murcko scaffold in a single fold. Group acyclic compounds together.</p></article>
+<article><h3>Keep the baselines fixed</h3><p>Compare logistic regression, random forest and a class-prior baseline. The learned models use identical Morgan fingerprints.</p></article>
+</div>
+<p class="note">Fold ranges describe variation within this dataset. The folds reuse training compounds across runs, and the scaffold split checks exact scaffold overlap. Independent data would test a different kind of generalization.</p>
+</section>
+<footer><a href="fold_metrics.csv" download>Download fold scores</a><a href="https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv">Source dataset ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5868307/">MoleculeNet paper ↗</a></footer>
+</main>
+<script src="results.js"></script>
+<script>
+const results = window.BBBP_RESULTS;
+const chart = document.querySelector("#chart");
+const buttons = document.querySelectorAll("button[data-metric]");
+const fmt = number => number.toFixed(3);
+const position = score => (score - .4) / .6 * 100;
+function render(metric) {
+  buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.metric === metric));
+  const metricLabel = metric === "roc_auc" ? "ROC-AUC" : "average precision";
+  const axis = '<div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0.40</span><span>0.55</span><span>0.70</span><span>0.85</span><span>1.00</span></div></div>';
+  const models = [...new Set(results.map(row => row.model))];
+  chart.innerHTML = axis + models.map(model => {
+    const rows = results.filter(row => row.model === model);
+    return '<div class="group"><h3>' + model + '</h3>' + rows.map(row => {
+      const {mean, min, max} = row[metric];
+      const color = row.split === "random" ? "var(--green)" : "var(--orange)";
+      const label = row.split === "random" ? "Random" : "Scaffold";
+      const description = metricLabel + " range " + fmt(min) + " to " + fmt(max);
+      return '<div class="plot-row" style="--series:' + color + '"><span>' + label +
+        '</span><div class="track" role="img" aria-label="' + description + '" title="' + description +
+        '"><span class="range" style="left:' + position(min) + '%;width:' + (position(max) - position(min)) +
+        '%"></span><span class="dot" style="left:' + position(mean) + '%"></span></div><strong>' +
+        fmt(mean) + '</strong></div>';
+    }).join("") + '</div>';
+  }).join("");
+}
+buttons.forEach(button => button.addEventListener("click", () => render(button.dataset.metric)));
+const logistic = results.filter(row => row.model === "Logistic regression");
+const random = logistic.find(row => row.split === "random").roc_auc.mean;
+const scaffold = logistic.find(row => row.split === "scaffold").roc_auc.mean;
+document.querySelector("#finding").textContent =
+  "Logistic regression averaged " + fmt(random) + " ROC-AUC on random folds and " + fmt(scaffold) +
+  " on scaffold folds. The fold ranges show how much the estimate changes with the compounds held out.";
+render("roc_auc");
+</script>
+</body>
+</html>

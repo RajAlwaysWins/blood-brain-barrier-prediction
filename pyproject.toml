@@ -1,0 +1,9 @@
+[project]
+name = "bbbp-benchmark"
+version = "0.1.0"
+description = "A reproducible comparison of random and scaffold splits on BBBP"
+requires-python = ">=3.12,<3.14"
+dependencies = ["matplotlib>=3.9", "rdkit>=2024.9", "scikit-learn>=1.6"]
+
+[tool.uv]
+package = false

@@ -1,0 +1,11 @@
+# Evaluation notes
+
+**Why include two split protocols?** Random splitting answers how the model performs on this dataset when training and test records may share a scaffold. The first random fold included 209 of 393 test molecules with a scaffold seen in training. Grouping by scaffold answers a narrower question about generalization to previously unseen exact scaffolds. It is not a substitute for a temporal or independently collected test set.
+
+**Why rotate the test set?** On the first fold, both learned models had slightly higher ROC-AUC under scaffold splitting. Across five folds, each model averaged lower ROC-AUC under scaffold splitting. This reversal illustrates why a single holdout can be misleading. Each molecule is evaluated once per protocol, with the same number of folds allocated to training. These are different test partitions, so the mean gap does not isolate the effect of scaffold overlap from other changes in fold composition.
+
+**Why report two metrics?** ROC-AUC measures overall ranking across the two classes. Average precision emphasizes precision and recall for the positive class and depends on its prevalence. Here the positive class is the majority, so a constant score already achieves about 0.76 average precision. On the first scaffold fold, a 0.5 cutoff missed 33 of 93 negatives and 14 of 301 positives for logistic regression. The high average precision does not convey that asymmetry by itself.
+
+**How strong is the model comparison?** Both learned models use the same fingerprints and fixed settings. Their scaffold mean ROC-AUC differs by about 0.002, and their fold ranges overlap substantially. Logistic regression had the higher scaffold mean average precision. The results provide no clear reason to prefer one model on both metrics. The models share training samples across folds, and the range is not an uncertainty interval or a significance test.
+
+**What would strengthen the evidence?** Repeat the comparison with alternative group assignments and an independent or temporal test set if one is available. Report results for the acyclic group separately before generalizing to acyclic molecules, because the current policy holds the entire group out together. If selecting thresholds or tuning models, make those decisions on validation data and reserve an untouched test set for the final comparison.
